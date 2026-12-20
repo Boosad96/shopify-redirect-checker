@@ -102,7 +102,7 @@ The free tool stays free. Prices shown in USD (~$6 / ~$18 / ~$60) are approximat
 
 - [~$6 Quick Check (₹499)](https://rzp.io/rzp/ADsQP1K) — A quick check of one CSV pair.
 - [~$18 One-Store Review (₹1,499)](https://rzp.io/rzp/AIyC6cwD) — A full one-store review with a prioritised fix list.
-- [~$60 Agency Review (₹4,999)](https://rzp.io/rzp/JJBOBIs) — A review for agencies or multiple stores.
+- [~$60 Agency Review (₹4,999)](https://rzp.io/rzp/VB8Gs5r9) — A review for agencies or multiple stores.
 
 ## Contributing
 
