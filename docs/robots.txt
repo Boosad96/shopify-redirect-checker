@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://boosad96.github.io/shopify-redirect-checker/sitemap.xml
