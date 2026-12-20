@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopify Redirect Checker | 301 Receipt</title>
+<meta name="description" content="Compare approved redirects with a Shopify URL redirects CSV and prioritise migration fixes by Search Console clicks. Free and offline.">
+<meta property="og:title" content="Shopify Redirect Checker · 301 Receipt">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://boosad96.github.io/shopify-redirect-checker/">
+<meta property="og:description" content="Find missing redirects, changed targets and loops before launch. Compare CSVs privately in your browser.">
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(1150px,92%);background:#f6f6ee;color:#122f2b;font:16px/1.55 system-ui}
+header,section{padding:25px 0;border-bottom:1px solid #bbc9be}header,.line{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header strong{font-size:22px;letter-spacing:-1px}small,th{font: bold 12px monospace;letter-spacing:.07em;text-transform:uppercase}
+mark{background:#d6fc87;padding:5px 9px;border-radius:4px}h1{font-size:clamp(36px,6vw,74px);letter-spacing:-.06em;line-height:1;margin:22px 0 12px}
+p{max-width:72ch}h2{letter-spacing:-.04em}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0}
+article{background:white;border:1px solid #c8d2ca;border-radius:14px;padding:18px;min-width:0}
+label,a,summary{font-weight:700;color:#125447}textarea,input{display:block;width:100%;margin:14px 0 0}
+textarea{resize:vertical;border:1px dashed #91aa9f;background:#f8faf7;padding:12px;border-radius:7px;font:14px/1.5 monospace}
+button,::file-selector-button{cursor:pointer;border:1px solid #17483c;border-radius:8px;padding:12px 18px;background:#123e34;color:white;font:bold 15px system-ui}
+::file-selector-button,#sample{background:white;color:#123e34}button:hover{box-shadow:0 0 0 3px #aeec75}
+#status{font-weight:bold;color:#803518}.scroll{overflow:auto}table{border-collapse:collapse;background:white;width:100%;font-size:14px}
+td,th{text-align:left;padding:12px;border-bottom:1px solid #ddd;min-width:100px;overflow-wrap:anywhere}td:last-child{min-width:200px}
+th{background:#d6fc87}td:first-child{font-weight:bold;color:#963d20}summary{cursor:pointer;padding:8px 0}footer{padding:30px 0}
+@media(max-width:760px){.grid{grid-template-columns:1fr}article{padding:14px}}
+</style></head>
+<body>
+<header><strong><mark>301</mark> Receipt</strong><small>● Files stay on this device</small></header>
+<main>
+<section>
+<h1>Shopify Redirect Checker</h1>
+<p>Did every approved redirect make it into Shopify? Compare two CSVs and use Google Search Console clicks to decide what to fix before launch.</p>
+<div class="grid">
+<article><label for="text0"><small>01 / </small>Approved redirects</label>
+<textarea rows="5" id="text0" placeholder="Redirect from,Redirect to&#10;/old,/products/new"></textarea>
+<input type="file" accept=".csv,text/csv" aria-label="Upload Approved redirects" id="file0"></article>
+<article><label for="text1"><small>02 / </small>Final Shopify export</label>
+<textarea rows="5" id="text1" placeholder="Redirect from,Redirect to&#10;/old,/products/new"></textarea>
+<input type="file" accept=".csv,text/csv" aria-label="Upload Final Shopify export" id="file1"></article>
+<article><label for="text2"><small>03 / </small>Search Console (optional)</label>
+<textarea rows="5" id="text2" placeholder="Page,Clicks&#10;/old,205"></textarea>
+<input type="file" accept=".csv,text/csv" aria-label="Upload Search Console (optional)" id="file2"></article>
+</div>
+<div class="line"><button id="run">Check redirects →</button><button id="sample">Try sample data</button></div>
+<div id="status" role="status"></div>
+</section>
+<section id="results" hidden>
+<div class="line"><h2 id="summary" tabindex="-1"></h2><button id="download">Download decisions CSV</button></div>
+<p id="risk"></p>
+<div class="scroll" tabindex="0" role="region" aria-label="Findings ranked by clicks"><table><thead></thead><tbody></tbody></table></div>
+</section>
+<section><h2>How it works</h2>
+<ol><li>Paste or upload the approved mapping and the final export. Use Redirect from and Redirect to or source and destination.</li>
+<li>Add a Pages CSV with Page and Clicks to prioritise fixes. Leave it blank to compare redirects alone.</li>
+<li>Check redirects, review the highest-click sources and download your decision sheet. Recheck after making changes.</li></ol></section>
+<section><h2>FAQ</h2>
+<details><summary>Does this verify live 301 responses?</summary><p>No. It compares files offline. It never crawls your shop or contacts Shopify.</p></details>
+<details><summary>Can I check a WooCommerce migration?</summary><p>Yes. Map the old URLs to approved Shopify paths. Hosts and trailing slashes are ignored and query strings are retained.</p></details>
+<details><summary>Are clicks at risk a traffic forecast?</summary><p>No. These are historical clicks on flagged sources. Each source counts once, even with several findings.</p></details>
+</section>
+<section><h2>Paid redirect reviews</h2><p>The free tool stays free. Choose a manual review if you need a second pair of eyes.</p>
+<div class="grid"><article><a href="https://rzp.io/rzp/bvdxckui">₹499 Quick Check</a><p>A quick check of one CSV pair.</p></article>
+<article><a href="https://rzp.io/rzp/kEK3MsIU">₹1,499 One-Store Review</a><p>A full one-store review with a prioritised fix list.</p></article>
+<article><a href="https://rzp.io/rzp/JJBOBIs">₹4,999 Agency Review</a><p>A review for agencies or multiple stores.</p></article></div></section>
+</main><footer>301 Receipt · Offline migration checks</footer>
+<script>
+const rules = {
+  "Missing": [
+    "Critical",
+    "Restore the approved redirect."
+  ],
+  "Changed": [
+    "High",
+    "Restore the approved destination or record fresh approval."
+  ],
+  "Added": [
+    "Medium",
+    "Confirm approval or remove this redirect."
+  ],
+  "Conflict": [
+    "High",
+    "Choose one approved destination and remove conflicting rows."
+  ],
+  "Self": [
+    "Critical",
+    "Remove this redirect or point it to a different page."
+  ],
+  "Chain": [
+    "Medium",
+    "Link directly to the intended final page."
+  ],
+  "Loop": [
+    "Critical",
+    "Break the cycle by choosing a destination outside it."
+  ],
+  "Homepage": [
+    "High",
+    "Confirm the homepage is relevant or choose a closer match."
+  ],
+  "Reserved": [
+    "Medium",
+    "Review this reserved path against Shopify’s redirect rules."
+  ],
+  "Invalid source": [
+    "High",
+    "Enter a valid source path or HTTP(S) URL."
+  ],
+  "Invalid destination": [
+    "High",
+    "Enter a valid destination path or HTTP(S) URL."
+  ]
+};
+const headings = ['Severity','Issue','Source','Approved destination','Final destination','Clicks','Recommended action'];
+const samples = ["Redirect from,Redirect to\n/product/linen-shirt,/products/linen-shirt\n/product/wool-coat,/products/wool-coat\n/summer-sale,/collections/sale\n/shop/bags-old,/collections/bags\n/handbags,/shop/bags-old\n/boots,/collections/boots\n","Redirect from,Redirect to\n/product/wool-coat,/products/raincoat\n/summer-sale,/\n/shop/bags-old,/collections/bags\n/handbags,/shop/bags-old\n/boots,/collections/boots\n/boots,/collections/shoes\n","Page,Clicks\nhttps://store.example/product/linen-shirt,\"1,200\"\nhttps://store.example/product/wool-coat,630\nhttps://store.example/summer-sale,210\nhttps://store.example/handbags,82\nhttps://store.example/boots,55\nhttps://store.example/products/scarf,900\n"];
+
+function parse(input, traffic=false) {
+  const rows = [];
+  let row = [], field = '', quoted = false;
+  const data = input.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n') + '\n';
+  for (let i=0; i<data.length; i++) {
+    const c = data[i];
+    if (c === '"') {
+      if (quoted && data[i+1] === '"') { field += '"'; i++; }
+      else quoted = !quoted;
+    } else if (!quoted && (c === ',' || c === '\n')) {
+      row.push(field.trim());
+      field = '';
+      if (c === '\n') {
+        if (row.length > 1 || row[0]) rows.push(row);
+        row = [];
+      }
+    } else field += c;
+  }
+  if (quoted) throw Error('Unclosed CSV quotation mark.');
+  const names = (rows.shift() || []).map(x=>x.toLowerCase());
+  const groups = traffic ? [['page','url','top pages'],['clicks']] :
+    [['redirect from','source','old','from','url','old url'],
+     ['redirect to','destination','new','to','target','new url']];
+  const indices = groups.map(group=>{
+    const index = names.indexOf(group.find(x=>names.includes(x)));
+    if (index < 0) throw Error('Missing column “'+group[0]+'”.');
+    return index;
+  });
+  return rows.map(r=>indices.map(i=>r[i] || ''));
+}
+
+function path(value) {
+  if (!value || /[\s\\]/.test(value)) return null;
+  try {
+    let raw = value.split('#')[0];
+    if (/^(?:https?:)?\/\//i.test(raw)) {
+      const url = new URL(raw, 'https://example.org');
+      if (url.username || url.password || url.port === '0' || /^(?:https?:)?\/\/[/?#]/i.test(raw)) return null;
+      raw = raw.replace(/^(?:https?:)?\/\/[^/?]+/i,'') || '/';
+    } else if (!raw || /^(?:[a-z][\w+.-]*:|\?)/i.test(raw)) return null;
+    const [base,...parts] = raw.split('?');
+    const query = decodeURIComponent(parts.join('?'));
+    const result = '/' + decodeURIComponent(base).replace(/^\/+|\/+$/g,'') + (query?'?'+query:'');
+    return /[\x00-\x1f]/.test(result) ? null : result;
+  } catch { return null; }
+}
+
+// Find strongly connected components without recursive calls.
+function cycles(graph) {
+  const reverse = new Map(), seen = new Set(), order = [], loops = new Set();
+  for (const [s,targets] of graph) for (const t of targets) {
+    if (!reverse.has(t)) reverse.set(t,[]);
+    reverse.get(t).push(s);
+  }
+  for (const root of graph.keys()) {
+    const stack = [[root,false]];
+    while (stack.length) {
+      const [node,done] = stack.pop();
+      if (done) order.push(node);
+      else if (graph.has(node) && !seen.has(node)) {
+        seen.add(node);
+        stack.push([node,true]);
+        for (const next of graph.get(node)) stack.push([next,false]);
+      }
+    }
+  }
+  for (const root of order.reverse()) {
+    const stack = [root], group = [];
+    while (stack.length) {
+      const node = stack.pop();
+      if (!seen.delete(node)) continue;
+      group.push(node);
+      for (const parent of reverse.get(node)||[]) stack.push(parent);
+    }
+    if (group.length>1) group.forEach(x=>loops.add(x));
+  }
+  return loops;
+}
+
+function compare(approved, final, traffic) {
+  const clicks = new Map(), affected = new Set(), rows = [];
+  let total = 0, risk = 0;
+  for (const [page,n] of traffic) {
+    const s = path(page);
+    if (!s || !/^(?:\d+|\d{1,3}(,\d{3})+)$/.test(n)) throw Error('Check the Search Console pages and click counts.');
+    const count = Number(n.replaceAll(',',''));
+    clicks.set(s,(clicks.get(s)||0)+count);
+    total += count;
+  }
+  function add(issue,s,a,b,valid=true) {
+    const [severity,action] = rules[issue];
+    const count = valid ? clicks.get(s)||0 : 0;
+    rows.push([severity,issue,s,a,b,count,action]);
+    if (count && !affected.has(s)) { affected.add(s); risk += count; }
+  }
+  function index(data,first) {
+    const graph = new Map();
+    for (const [from,to] of data) {
+      const s = path(from), t = path(to);
+      const cols = first ? [to,''] : ['',to];
+      if (!s) add('Invalid source',from,...cols,false);
+      if (!t) add('Invalid destination',s||'',...cols);
+      if (!s || !t) continue;
+      if (!graph.has(s)) graph.set(s,new Set());
+      graph.get(s).add(t);
+    }
+    return graph;
+  }
+  const a = index(approved,true), b = index(final,false), loops = cycles(b);
+  for (const s of new Set([...a.keys(),...b.keys()])) {
+    const old = [...(a.get(s)||[])], now = [...(b.get(s)||[])];
+    const flag = issue=>add(issue,s,old.join(' | '),now.join(' | '));
+    if (!now.length) flag('Missing');
+    else if (!old.length) flag('Added');
+    else if (old.length!==now.length || old.some(x=>!b.get(s).has(x))) flag('Changed');
+    if (Math.max(old.length,now.length)>1) flag('Conflict');
+    if (now.includes(s)) flag('Self');
+    if (loops.has(s)) flag('Loop');
+    else if (now.some(t=>t!==s && b.has(t))) flag('Chain');
+    if (now.some(t=>t.split('?')[0]==='/')) flag('Homepage');
+    if (/^\/(cart|checkout|checkouts|account|search|apps|orders|services|shop)(\/|\?|$)/i.test(s)) flag('Reserved');
+  }
+  return {rows:rows.sort((x,y)=>y[5]-x[5]),risk,total};
+}
+
+function csv(rows) {
+  return '\uFEFF'+[headings,...rows].map(row=>row.map(x=>'"'+
+    String(x).replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n');
+}
+
+const $ = selector=>document.querySelector(selector);
+const inputs = [0,1,2].map(i=>$('#text'+i));
+function reset() {
+  $('#results').hidden = true;
+  $('#status').textContent = '';
+}
+inputs.forEach((input,i)=>{
+  input.oninput = reset;
+  const picker = $('#file'+i);
+  picker.onchange = async ()=>{
+    if (!picker.files.length) return;
+    reset();
+    try { input.value = await picker.files[0].text(); reset(); }
+    catch { $('#status').textContent = 'Could not read the file. Try pasting its contents.'; }
+    picker.value = '';
+  };
+});
+function render(values,tag) {
+  const row = document.createElement('tr');
+  for (const value of values) {
+    const cell = document.createElement(tag);
+    cell.textContent = value;
+    row.append(cell);
+  }
+  return row;
+}
+$('thead').append(render(headings,'th'));
+function run() {
+  reset();
+  try {
+    const [a,b,c] = inputs.map(el=>el.value);
+    const {rows,total,risk} = compare(parse(a),parse(b),c.trim()?parse(c,true):[]);
+    $('#summary').textContent = rows.length+' findings';
+    $('#risk').textContent = total ? risk+' of '+total+' clicks at risk ('+(100*risk/total).toFixed(1)+'%). Each flagged source counts once.' : 'No click data above zero.';
+    const body = $('tbody');
+    body.replaceChildren();
+    for (const row of rows) body.append(render(row,'td'));
+    $('#download').onclick = ()=>{
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv(rows)],{type:'text/csv;charset=utf-8'}));
+      a.download = 'decisions.csv';
+      a.click();
+      setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+    };
+    $('#results').hidden = false;
+    $('#summary').focus();
+  } catch (err) { $('#status').textContent = err.message; }
+}
+$('#run').onclick = run;
+$('#sample').onclick = ()=>{
+  inputs.forEach((input,i)=>input.value=samples[i]);
+  run();
+};
+</script></body></html>
