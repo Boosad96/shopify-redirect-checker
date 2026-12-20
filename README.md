@@ -98,11 +98,11 @@ No. It compares mapping files before launch. A clean result means the covered ch
 
 ## Paid redirect reviews
 
-The free tool stays free. Optional manual reviews are available through Razorpay.
+The free tool stays free. Optional manual reviews are priced in USD for international customers and paid securely through Razorpay — international cards accepted. Razorpay checkout is billed in INR (₹), so your card issuer will convert the amount at its exchange rate.
 
-- [₹499 Quick Check](https://rzp.io/rzp/bvdxckui) — A quick check of one CSV pair.
-- [₹1,499 One-Store Review](https://rzp.io/rzp/kEK3MsIU) — A full one-store review with a prioritised fix list.
-- [₹4,999 Agency Review](https://rzp.io/rzp/JJBOBIs) — A review for agencies or multiple stores.
+- [$19 Quick Check](https://rzp.io/rzp/bvdxckui) — A quick check of one CSV pair.
+- [$59 One-Store Review](https://rzp.io/rzp/kEK3MsIU) — A full one-store review with a prioritised fix list.
+- [$199 Agency Review](https://rzp.io/rzp/JJBOBIs) — A review for agencies or multiple stores.
 
 ## Contributing
 
