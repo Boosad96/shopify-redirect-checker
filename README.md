@@ -98,7 +98,7 @@ No. It compares mapping files before launch. A clean result means the covered ch
 
 ## Paid redirect reviews
 
-The free tool stays free. Optional manual reviews are Prices shown in USD (~$6 / ~$18 / ~$60) are approximate equivalents of ₹499 / ₹1,499 / ₹4,999; Razorpay checkout is billed in INR (₹), international cards accepted, your issuer converts at its exchange rate. Razorpay checkout is billed in INR (₹), so your card issuer will convert the amount at its exchange rate.
+The free tool stays free. Prices shown in USD (~$6 / ~$18 / ~$60) are approximate equivalents of ₹499 / ₹1,499 / ₹4,999; Razorpay checkout is billed in INR (₹), international cards accepted, your issuer converts at its exchange rate.
 
 - [~$6 Quick Check (₹499)](https://rzp.io/rzp/bvdxckui) — A quick check of one CSV pair.
 - [~$18 One-Store Review (₹1,499)](https://rzp.io/rzp/kEK3MsIU) — A full one-store review with a prioritised fix list.
