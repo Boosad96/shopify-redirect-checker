@@ -104,6 +104,12 @@ The free tool stays free. Prices shown in USD (~$6 / ~$18 / ~$60) are approximat
 - [~$18 One-Store Review (₹1,499)](https://rzp.io/rzp/AIyC6cwD) — A full one-store review with a prioritised fix list.
 - [~$60 Agency Review (₹4,999)](https://rzp.io/rzp/VB8Gs5r9) — A review for agencies or multiple stores.
 
+### After payment — how delivery works
+
+1. Email your CSV files (approved redirect map + final Shopify redirect CSV, plus a Search Console clicks export if you have one) to **boosad.96.abhi@gmail.com**.
+2. Include your **Razorpay payment ID** (from the payment confirmation) and the store name in the email subject or body so the payment can be matched to your files.
+3. You will receive your prioritised report by email within **2 hours** of your files arriving (during working hours, IST; otherwise first thing next morning).
+
 ## Contributing
 
 Run `python -m unittest discover -v` from the repository root. Include a regression test for changes and check the browser sample for consistency. Use fictional data in issues and pull requests.
